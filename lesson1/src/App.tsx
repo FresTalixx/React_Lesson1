@@ -3,16 +3,38 @@ import { Footer } from "./components/Footer";
 import { SideBar } from "./components/SideBar";
 import "./index.css";
 import { Main } from "./components/Main";
+import type { MenuItem, UserProfile } from "./types";
+import { Section } from "./components/Section";
+
+const menuItems: MenuItem[] = [
+  { id: "m1", label: "Головна", link: "#home" },
+  { id: "m2", label: "Каталог", link: "#catalog" },
+  { id: "m3", label: "Про нас", link: "#about" },
+  { id: "m4", label: "Контакти", link: "#contacts" },
+];
+
+var userProfile: UserProfile = {
+  username: "string",
+  isLoggedIn: false,
+  isOnline: false,
+};
 
 function App() {
   return (
-    <div>
+    <div className="App">
       <Header
-        links={["Home", "About", "Contact"]}
-        img="/src/assets/react.svg"
+        links={menuItems}
+        img="../src/assets/react.svg"
+        user={userProfile}
       />
       <div className="MainAndSideBar">
-        <SideBar links={["Useful 1", "Useful 2", "Useful 3"]} />
+        <Section
+          title="This is the title of the section"
+          className="SideBarSection"
+        >
+          <SideBar links={["Useful 1", "Useful 2", "Useful 3"]} />
+        </Section>
+
         <Main />
       </div>
 

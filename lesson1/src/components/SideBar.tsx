@@ -1,6 +1,5 @@
-interface SideBarProps {
-  links: string[];
-}
+import type { SideBarProps } from "../types";
+import { Alert } from "../components/Alert";
 
 export const SideBar = ({ links }: SideBarProps) => {
   return (
@@ -19,6 +18,8 @@ export const SideBar = ({ links }: SideBarProps) => {
           tempora expedita omnis, voluptatum placeat similique fugiat error sed
           possimus!
         </div>
+        <Alert type="info" message="Hello" />
+        <Alert type="warning" />
       </div>
     </aside>
   );

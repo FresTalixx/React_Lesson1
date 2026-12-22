@@ -1,3 +1,41 @@
+import type { ProductItem } from "../types";
+import { ProductCard } from "./ProductCard";
+import { Section } from "./Section";
+
+const products: ProductItem[] = [
+  {
+    id: "p1",
+    title: "Бездротові навушники",
+    price: 2999,
+    description: "Чистий звук та активне шумозаглушення.",
+    isSale: true,
+    stockCount: 5,
+  },
+  {
+    id: "p2",
+    title: "Смарт-годинник",
+    price: 4500,
+    description: "Моніторинг здоров'я, GPS і крокомір.",
+    isSale: false,
+    isNew: true,
+    stockCount: 2,
+  },
+  {
+    id: "p3",
+    title: "Портативна колонка",
+    price: 1800,
+    description: "Вологозахист IPX7 та 12 годин автономності.",
+    isSale: true,
+    stockCount: 0,
+  },
+];
+
+const productsOnSale: ProductItem[] = products.filter(
+  (product) => product.isSale,
+);
+
+const amountOfProductsOnSale = productsOnSale.length;
+
 export const Main = () => {
   return (
     <div className="Main">
@@ -15,8 +53,16 @@ export const Main = () => {
         temporibus voluptates quidem, voluptas distinctio a sed magnam minima
         cupiditate? Nam praesentium et odit, eaque hic quo, voluptatibus iusto
         sunt enim fugiat impedit, in commodi.
-        <h3>Paragraph 2</h3>
       </p>
+      <Section
+        title="This is the title of the section"
+        className="ProductSection"
+        footer={<h4>{amountOfProductsOnSale} products on sale</h4>}
+      >
+        <ProductCard prods={products} />
+      </Section>
+
+      <h3>Paragraph 2</h3>
       <p>
         Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem
         omnis tempore aliquid ad accusamus fugit eius eos quibusdam, qui eaque

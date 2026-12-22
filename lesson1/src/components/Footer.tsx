@@ -1,7 +1,4 @@
-interface FooterProps {
-  licence: string;
-  sponsors: string[];
-}
+import type { FooterProps } from "../types";
 
 export const Footer = ({ licence, sponsors }: FooterProps) => {
   return (
